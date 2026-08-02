@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engenheiros Metalúrgicos por um Dia — SENAI Adolpho Lobbe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101215;
+    --panel:#1a1d21;
+    --panel-2:#1f2327;
+    --card:#191c20;
+    --line:#2a2f34;
+    --line-soft:#22262b;
+    --text:#f2f4f5;
+    --muted:#96a0a8;
+    --ember:#ff6a2b;
+    --ember-soft:rgba(255,106,43,0.12);
+
+    --g1-tempera:#e6431f;
+    --g2-revenimento:#4a86c0;
+    --g3-recozimento:#a08a68;
+    --g4-cementacao:#e0ac4a;
+
+    --blooket:#7b5cff;
+    --blooket-2:#ff5cae;
+
+    --r-sm:10px;
+    --r-md:16px;
+    --r-lg:22px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(255,106,43,0.07), transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, rgba(74,134,192,0.06), transparent 55%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  h1,h2,h3{font-family:'Oswald', sans-serif; letter-spacing:0.01em; text-transform:uppercase;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+
+  .temper-bar{
+    height:5px;
+    width:100%;
+    background:linear-gradient(90deg,
+      #e8c15a 0%, #d9a441 12%, #c07a2e 24%, #b5651d 36%,
+      #a34a2b 48%, #8a3a3a 58%, #7c5295 68%, #52598f 78%,
+      #3b6ea5 88%, #5f7d8c 100%);
+  }
+
+  /* ---------- nav fixa ---------- */
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    background:rgba(16,18,21,0.72);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topnav-inner{
+    max-width:980px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px;
+  }
+  .topnav-brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .topnav-brand b{color:var(--text); font-weight:600;}
+  .topnav-links{
+    display:flex; gap:4px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+  }
+  .topnav-links a{
+    padding:7px 12px;
+    border-radius:100px;
+    text-decoration:none;
+    color:var(--muted);
+    transition:background .15s ease, color .15s ease;
+  }
+  .topnav-links a:hover{background:var(--panel-2); color:var(--text);}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:64px 0 48px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ember);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+    padding:6px 14px 6px 6px;
+    background:var(--ember-soft);
+    border-radius:100px;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--ember);}
+  h1.title{
+    font-size:clamp(34px, 6vw, 56px);
+    font-weight:700;
+    line-height:1.04;
+    max-width:820px;
+  }
+  h1.title em{font-style:normal; color:var(--ember);}
+  .subtitle{margin-top:18px; font-size:17px; color:var(--muted); max-width:600px;}
+
+  .meta-strip{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border-radius:var(--r-md);
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .meta-item{background:var(--panel); padding:18px 20px;}
+  .meta-label{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); font-family:'IBM Plex Mono', monospace;}
+  .meta-value{margin-top:6px; font-size:15px; font-weight:600;}
+
+  .link-row{margin-top:22px; display:flex; flex-wrap:wrap; gap:10px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-decoration:none;
+    color:var(--text);
+    background:var(--panel);
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px); border-color:var(--ember); background:var(--panel-2);}
+  .btn.solid{background:var(--ember); border-color:var(--ember); color:#181113; font-weight:600;}
+  .btn.solid:hover{background:#ff7d47; border-color:#ff7d47;}
+
+  /* ---------- seções ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line-soft);}
+  section:last-of-type{border-bottom:none;}
+
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:14px;}
+  .section-num{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ember);}
+  h2.section-title{font-size:clamp(24px,3.4vw,32px); font-weight:600;}
+  .section-desc{color:var(--muted); max-width:640px; margin-bottom:30px; font-size:15px;}
+
+  /* ---------- grupos ---------- */
+  .groups-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;}
+  .group-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r-md);
+    padding:24px 20px;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .group-card:hover{transform:translateY(-3px); box-shadow:0 14px 30px -14px rgba(0,0,0,0.55);}
+  .group-swatch{width:30px; height:30px; border-radius:9px; margin-bottom:18px;}
+  .group-num{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--muted); letter-spacing:0.1em;}
+  .group-name{font-family:'Oswald', sans-serif; text-transform:uppercase; font-size:19px; font-weight:600; margin-top:4px;}
+  .g1{border-color:rgba(230,67,31,0.28);} .g1 .group-swatch{background:var(--g1-tempera);} .g1 .group-name{color:var(--g1-tempera);} .g1:hover{border-color:var(--g1-tempera);}
+  .g2{border-color:rgba(74,134,192,0.28);} .g2 .group-swatch{background:var(--g2-revenimento);} .g2 .group-name{color:var(--g2-revenimento);} .g2:hover{border-color:var(--g2-revenimento);}
+  .g3{border-color:rgba(160,138,104,0.28);} .g3 .group-swatch{background:var(--g3-recozimento);} .g3 .group-name{color:var(--g3-recozimento);} .g3:hover{border-color:var(--g3-recozimento);}
+  .g4{border-color:rgba(224,172,74,0.28);} .g4 .group-swatch{background:var(--g4-cementacao);} .g4 .group-name{color:var(--g4-cementacao);} .g4:hover{border-color:var(--g4-cementacao);}
+
+  /* ---------- roteiro ---------- */
+  .roteiro-list{display:flex; flex-direction:column; gap:10px;}
+  .roteiro-item{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r-md);
+    overflow:hidden;
+    transition:border-color .15s ease;
+  }
+  .roteiro-item:hover{border-color:#3a4147;}
+  .roteiro-idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ember);
+    padding:22px 0;
+    text-align:center;
+    background:var(--panel-2);
+    border-right:1px solid var(--line);
+  }
+  .roteiro-body{padding:20px 24px;}
+  .roteiro-q{font-family:'Oswald', sans-serif; text-transform:uppercase; font-size:17px; letter-spacing:0.01em; margin-bottom:8px;}
+  .roteiro-hint{color:var(--muted); font-size:14.5px;}
+  .roteiro-sub{margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:5px 12px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    color:var(--muted);
+    background:var(--panel-2);
+  }
+  .example{
+    margin-top:14px;
+    padding:14px 16px;
+    background:var(--panel-2);
+    border-left:2px solid var(--ember);
+    border-radius:0 var(--r-sm) var(--r-sm) 0;
+    font-size:14px;
+    color:var(--text);
+  }
+  .example b{color:var(--ember); font-weight:600;}
+  .tag-opcional{
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    color:var(--muted);
+    text-transform:none;
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:2px 10px;
+    margin-left:8px;
+    vertical-align:middle;
+  }
+
+  /* ---------- timing ---------- */
+  .timing{display:grid; grid-template-columns:4fr 1fr; gap:14px;}
+  .timing-block{padding:26px 26px; border-radius:var(--r-md); border:1px solid var(--line);}
+  .timing-block.present{background:linear-gradient(135deg, rgba(255,106,43,0.16), rgba(255,106,43,0.04));}
+  .timing-block.qa{background:var(--card);}
+  .timing-num{font-family:'IBM Plex Mono', monospace; font-size:28px; font-weight:600;}
+  .timing-block.present .timing-num{color:#ffab7d;}
+  .timing-label{margin-top:4px; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* ---------- quiz / blooket ---------- */
+  .quiz-box{
+    border:1px solid rgba(123,92,255,0.3);
+    border-radius:var(--r-lg);
+    padding:32px;
+    background:linear-gradient(135deg, rgba(123,92,255,0.12), rgba(255,92,174,0.06));
+    display:flex;
+    align-items:center;
+    gap:26px;
+    flex-wrap:wrap;
+  }
+  .blooket-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border-radius:100px;
+    background:linear-gradient(90deg, var(--blooket), var(--blooket-2));
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    font-weight:600;
+    color:#fff;
+    flex:none;
+  }
+  .quiz-text{flex:1; min-width:240px; color:var(--muted); font-size:15px;}
+  .quiz-text b{color:var(--text);}
+  .quiz-count{
+    font-family:'Oswald', sans-serif;
+    font-size:48px;
+    font-weight:700;
+    background:linear-gradient(90deg, var(--blooket), var(--blooket-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    line-height:1;
+    flex:none;
+  }
+  .quiz-note{width:100%; margin-top:6px; font-size:13px; color:var(--muted); font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- footer ---------- */
+  footer{padding:44px 0 60px; color:var(--muted); font-size:13px; font-family:'IBM Plex Mono', monospace;}
+  footer .footer-links{margin-top:12px; display:flex; gap:18px; flex-wrap:wrap;}
+  footer a{text-decoration:none; color:var(--muted); border-bottom:1px dotted var(--line); padding-bottom:1px;}
+  footer a:hover{color:var(--ember); border-color:var(--ember);}
+
+  @media (max-width:800px){
+    .groups-grid{grid-template-columns:repeat(2, 1fr);}
+    .meta-strip{grid-template-columns:repeat(2, 1fr);}
+    .timing{grid-template-columns:1fr;}
+    .topnav-links{display:none;}
+  }
+  @media (max-width:520px){
+    .groups-grid{grid-template-columns:1fr;}
+    .roteiro-item{grid-template-columns:52px 1fr;}
+  }
+
+  @media print{
+    nav.topnav{position:static; backdrop-filter:none; background:none;}
+    body::before{display:none;}
+    section{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<div class="temper-bar"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand"><b>SENAI Adolpho Lobbe</b> · São Carlos</div>
+    <div class="topnav-links">
+      <a href="#etapa1">01 Grupos</a>
+      <a href="#etapa2">02 Salas</a>
+      <a href="#etapa3">03 Apresentação</a>
+      <a href="#etapa4">04 Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span>SENAI Adolpho Lobbe · São Carlos</div>
+    <h1 class="title">Engenheiros <em>Metalúrgicos</em><br>por um Dia</h1>
+    <p class="subtitle">Atividade prática em grupos sobre tratamentos térmicos do aço — cada equipe assume um processo, investiga a fundo e apresenta para a turma.</p>
+
+    <div class="meta-strip">
+      <div class="meta-item">
+        <div class="meta-label">Duração</div>
+        <div class="meta-value">90–120 min</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Data</div>
+        <div class="meta-value">Seg, 3 de agosto</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Horário</div>
+        <div class="meta-value">13h30–15h00</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Grupos</div>
+        <div class="meta-value">4 equipes</div>
+      </div>
+    </div>
+
+    <div class="link-row">
+      <a class="btn solid" href="https://meet.google.com/eet-puov-wnv" target="_blank" rel="noopener">↳ Entrar no Google Meet</a>
+      <a class="btn" href="https://miro.com/welcomeonboard/STIxNDNUNVB3R1FHd2RQSG9oQTFFYXcrSk5iS09qZ0l1amd5OUNJV2R3ZDdlc3o2WFpZVnh1ODR4U2tmWEZIQnlrM0toR2R1VmZVT3V3WjZ5TlJ4NGpZVkNieXI0Nm9JSHhYMWZsTUlkTjBBdkk3SmYvbi9XcXZuR3ZDUmczanpQdGo1ZEV3bUdPQWRZUHQzSGl6V2NBPT0hdjE=?share_link_id=262663315468" target="_blank" rel="noopener">↳ Abrir quadro no Miro</a>
+      <a class="btn" href="tel:+551149339141">☎ (11) 4933-9141 · PIN 384 444 911#</a>
+    </div>
+  </header>
+
+  <!-- ETAPA 1 -->
+  <section id="etapa1">
+    <div class="section-head">
+      <span class="section-num mono">Etapa 01</span>
+      <h2 class="section-title">Divisão dos grupos</h2>
+    </div>
+    <p class="section-desc">A turma é dividida em 4 grupos. Cada equipe fica responsável por dominar um tratamento térmico e ensiná-lo aos colegas.</p>
+
+    <div class="groups-grid">
+      <div class="group-card g1">
+        <div class="group-swatch"></div>
+        <div class="group-num mono">GRUPO 1</div>
+        <div class="group-name">Têmpera</div>
+      </div>
+      <div class="group-card g2">
+        <div class="group-swatch"></div>
+        <div class="group-num mono">GRUPO 2</div>
+        <div class="group-name">Revenimento</div>
+      </div>
+      <div class="group-card g3">
+        <div class="group-swatch"></div>
+        <div class="group-num mono">GRUPO 3</div>
+        <div class="group-name">Recozimento</div>
+      </div>
+      <div class="group-card g4">
+        <div class="group-swatch"></div>
+        <div class="group-num mono">GRUPO 4</div>
+        <div class="group-name">Cementação</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <section id="etapa2">
+    <div class="section-head">
+      <span class="section-num mono">Etapa 02</span>
+      <h2 class="section-title">Salas do Google Meet</h2>
+    </div>
+    <p class="section-desc">Cada grupo vai para uma sala separada (Breakout Rooms) e tem <b class="mono" style="color:var(--ember)">~35 minutos</b> para preparar a apresentação. O desafio: nada de copiar texto pronto da internet — o roteiro abaixo é obrigatório e precisa ser respondido com as próprias palavras.</p>
+
+    <div class="roteiro-list">
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">01</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">O que é?</div>
+          <div class="roteiro-hint">Explique de forma simples, como se estivesse ensinando um colega novato.</div>
+        </div>
+      </div>
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">02</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">Como é feito?</div>
+          <div class="roteiro-hint">Não precisa colocar números exatos — o importante é entender o processo.</div>
+          <div class="roteiro-sub">
+            <span class="chip">temperatura</span>
+            <span class="chip">aquecimento</span>
+            <span class="chip">resfriamento</span>
+            <span class="chip">tempo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">03</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">O que acontece com o aço?</div>
+          <div class="roteiro-hint">Descreva o efeito do tratamento nas propriedades da peça.</div>
+          <div class="roteiro-sub">
+            <span class="chip">fica mais duro?</span>
+            <span class="chip">mais resistente?</span>
+            <span class="chip">mais macio?</span>
+            <span class="chip">perde dureza?</span>
+            <span class="chip">aumenta tenacidade?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">04</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">Qual é a microestrutura formada?</div>
+          <div class="roteiro-hint">Mesmo que seja de maneira simples.</div>
+          <div class="example"><b>Exemplo —</b> Têmpera → Martensita.</div>
+        </div>
+      </div>
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">05</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">Onde é utilizada?</div>
+          <div class="roteiro-hint">Traga exemplos reais de peças ou componentes.</div>
+          <div class="roteiro-sub">
+            <span class="chip">engrenagens</span>
+            <span class="chip">brocas</span>
+            <span class="chip">molas</span>
+            <span class="chip">eixos</span>
+            <span class="chip">rolamentos</span>
+            <span class="chip">ferramentas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">06</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">O que acontece se o tratamento for feito errado?</div>
+          <div class="roteiro-hint">Essa parte é muito interessante — pensem nas falhas reais de processo.</div>
+          <div class="example"><b>Exemplo —</b> Têmpera mal executada → peça trinca.</div>
+        </div>
+      </div>
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">07</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">Uma analogia</div>
+          <div class="roteiro-hint">Criem uma comparação com algo do dia a dia.</div>
+          <div class="example"><b>Recozimento —</b> "É como amassar várias vezes um arame. Ele endurece. Depois você aquece e ele volta a ficar maleável."</div>
+        </div>
+      </div>
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">08</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">Uma imagem</div>
+          <div class="roteiro-hint">Pode ser foto, desenho, gerada por IA ou animação.</div>
+        </div>
+      </div>
+
+      <div class="roteiro-item">
+        <div class="roteiro-idx">09</div>
+        <div class="roteiro-body">
+          <div class="roteiro-q">Um vídeo curto <span class="tag-opcional">opcional</span></div>
+          <div class="roteiro-hint">Até 30 segundos.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ETAPA 3 -->
+  <section id="etapa3">
+    <div class="section-head">
+      <span class="section-num mono">Etapa 03</span>
+      <h2 class="section-title">Apresentação</h2>
+    </div>
+    <p class="section-desc">Cada grupo apresenta o processo que investigou para toda a turma.</p>
+
+    <div class="timing">
+      <div class="timing-block present">
+        <div class="timing-num">8 min</div>
+        <div class="timing-label">Apresentação do grupo</div>
+      </div>
+      <div class="timing-block qa">
+        <div class="timing-num">+2 min</div>
+        <div class="timing-label">Perguntas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPA 4 -->
+  <section id="etapa4">
+    <div class="section-head">
+      <span class="section-num mono">Etapa 04</span>
+      <h2 class="section-title">Quiz</h2>
+    </div>
+    <p class="section-desc">Depois de todas as apresentações, é hora de testar o que a turma aprendeu — desta vez, no Blooket.</p>
+
+    <div class="quiz-box">
+      <span class="blooket-badge">🎮 Blooket</span>
+      <div class="quiz-count mono">3×4</div>
+      <div class="quiz-text">Os grupos responderam <b>as perguntas</b> sobre os diversos tipos de tratamento térmico. </div>
+      <div class="quiz-note">Código da partida será compartilhado no Google Meet no momento do quiz.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div>SENAI Adolpho Lobbe · São Carlos · Prof. Luciano Trevisan</div>
+    <div class="footer-links">
+      <a href="https://meet.google.com/eet-puov-wnv" target="_blank" rel="noopener">Google Meet</a>
+      <a href="https://tel.meet/eet-puov-wnv?pin=1920593987026" target="_blank" rel="noopener">Discar por telefone</a>
+      <a href="https://miro.com/welcomeonboard/STIxNDNUNVB3R1FHd2RQSG9oQTFFYXcrSk5iS09qZ0l1amd5OUNJV2R3ZDdlc3o2WFpZVnh1ODR4U2tmWEZIQnlrM0toR2R1VmZVT3V3WjZ5TlJ4NGpZVkNieXI0Nm9JSHhYMWZsTUlkTjBBdkk3SmYvbi9XcXZuR3ZDUmczanpQdGo1ZEV3bUdPQWRZUHQzSGl6V2NBPT0hdjE=?share_link_id=262663315468" target="_blank" rel="noopener">Quadro Miro</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
